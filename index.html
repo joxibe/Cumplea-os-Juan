@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#f5f2ee" />
+  <title>Feliz Cumpleaños Juan 🎮</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Birthday header -->
+  <div id="bday-header">
+    <span class="emoji">🎮</span>
+    <span class="title">Feliz Cumpleaños, Juan</span>
+    <span class="age">18</span>
+  </div>
+
+  <!-- Motivational message toast -->
+  <div id="msg-toast" class="hidden">
+    <div id="msg-emoji"></div>
+    <p id="msg-text"></p>
+    <button id="msg-close" aria-label="Cerrar">✕</button>
+  </div>
+
+  <!-- Bottom hint -->
+  <div id="ui-overlay">
+    <p>✨ Toca los muebles</p>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.163.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+
+</html>

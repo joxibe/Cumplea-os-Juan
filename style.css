@@ -1,0 +1,186 @@
+/* ============================
+   Global Reset & Base Styles
+   ============================ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #f5f2ee;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ============================
+   Canvas Container
+   ============================ */
+#canvas-container {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  cursor: pointer;
+}
+
+#canvas-container canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ============================
+   Birthday Header
+   ============================ */
+#bday-header {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 8px 20px;
+  border-radius: 100px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+  white-space: nowrap;
+}
+
+#bday-header .emoji {
+  font-size: 18px;
+}
+
+#bday-header .title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2a2a2a;
+  letter-spacing: -0.01em;
+}
+
+#bday-header .age {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e3d52;
+  background: rgba(30, 61, 82, 0.1);
+  padding: 2px 9px;
+  border-radius: 20px;
+}
+
+/* ============================
+   Message Toast
+   ============================ */
+#msg-toast {
+  position: fixed;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 36px rgba(30, 61, 82, 0.16);
+  padding: 18px 24px 16px;
+  max-width: min(360px, 88vw);
+  text-align: center;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#msg-toast.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(20px);
+}
+
+#msg-toast.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+#msg-emoji {
+  font-size: 36px;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+#msg-text {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #2a2a2a;
+  font-weight: 400;
+}
+
+#msg-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 14px;
+  color: #999;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+}
+
+/* ============================
+   UI Overlay Hint
+   ============================ */
+#ui-overlay {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+#ui-overlay p {
+  background: rgba(0, 0, 0, 0.06);
+  color: rgba(0, 0, 0, 0.4);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(4px);
+}
+
+/* ============================
+   Mobile Adjustments
+   ============================ */
+@media (max-width: 480px) {
+  #bday-header .title {
+    font-size: 12px;
+  }
+
+  #bday-header {
+    padding: 7px 14px;
+    gap: 6px;
+  }
+
+  #msg-toast {
+    bottom: 50px;
+    padding: 16px 18px 14px;
+  }
+
+  #msg-text {
+    font-size: 14px;
+  }
+}
